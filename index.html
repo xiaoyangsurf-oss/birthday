@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
-  <title>在你眼里，我是什么样的？</title>
+  <title>在你眼里，小羊是什么样的？</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans SC -->
@@ -126,9 +126,9 @@
         <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/70 text-amber-800 text-[11px] font-semibold mb-2.5">
           <span>🎨 五维意象测试 · 凭第一直觉</span>
         </div>
-        <h1 class="text-lg font-bold text-stone-900 leading-snug">不用具体的形容词，用 5 个意象来描绘我</h1>
+        <h1 class="text-lg font-bold text-stone-900 leading-snug">不用具体的形容词，用 5 个意象来描绘小羊</h1>
         <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">
-          请凭第一直觉在每个维度里挑一个最像我的选项，提交后会生成一张你的专属印象签～
+          请凭第一直觉在每个维度里挑一个最像小羊的选项，提交后会生成一张你对于小羊的专属印象签～
         </p>
 
         <!-- 填写人称呼 -->
@@ -272,7 +272,7 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">CONSENSUS PROFILE</p>
-              <h3 class="text-base font-bold mt-0.5">大家眼中的我 · 综合画像</h3>
+              <h3 class="text-base font-bold mt-0.5">大家眼中的小羊 · 综合画像</h3>
             </div>
             <span class="text-xs text-stone-300 bg-white/10 px-2.5 py-1 rounded-full">各维度最高票</span>
           </div>
@@ -747,10 +747,10 @@
       ctx.font = '600 20px Inter, sans-serif';
       ctx.fillText('5D IMPRESSION POSTCARD', cardX + 44, cardY + 72);
 
-      // 主标题：{昵称} 眼中的我
+      // 主标题：{昵称} 眼中的小羊
       ctx.fillStyle = '#1C1917';
       ctx.font = 'bold 40px "PingFang SC", "Noto Sans SC", sans-serif';
-      const titleText = `${entry.nickname} 眼中的我`;
+      const titleText = `${entry.nickname} 眼中的小羊`;
       ctx.fillText(titleText, cardX + 44, cardY + 128);
 
       // 标题下方暖色下划线装饰
@@ -861,7 +861,7 @@
       ctx.fillStyle = '#A8A29E';
       ctx.font = '20px "PingFang SC", Inter, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('在你眼里，我是什么样的？ · 五维印象签', cardX + 44, footerY);
+      ctx.fillText('在你眼里，小羊是什么样的？ · 五维印象签', cardX + 44, footerY);
 
       ctx.textAlign = 'right';
       ctx.fillText(entry.timeStr.split(' ')[0], cardX + cardW - 44, footerY);
@@ -911,7 +911,7 @@
       if (!latestSubmission) return;
       const e = latestSubmission;
       const msg = [
-        `✨【${e.nickname} 眼中的你 · 五维印象签】`,
+        `✨【${e.nickname} 眼中的小羊 · 五维印象签】`,
         `🎨 颜色：${e.color.label}`,
         `🐾 动物：${e.animal.emoji || ''} ${e.animal.label}`,
         `🍽️ 食物：${e.food.emoji || ''} ${e.food.label}`,
@@ -925,7 +925,7 @@
 
     window.copyWeChatInvite = function () {
       const cleanUrl = window.location.href.split('#')[0];
-      const inviteText = `🎨 不用具体的形容词，用「颜色、动物、食物、季节、地形」5个意象来形容我，在你眼里我是什么样的？点开测一测 👉 ${cleanUrl}`;
+      const inviteText = `🎨 不用具体的形容词，用「颜色、动物、食物、季节、地形」5个意象来形容小羊，在你眼里小羊是什么样的？点开测一测 👉 ${cleanUrl}`;
       weChatSafeCopy(inviteText, '已复制微信邀请文案与链接，快发给好友吧！');
     };
 
