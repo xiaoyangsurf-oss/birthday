@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>在你眼里，小羊是什么样的？ | Xiaoyang in Your Eyes</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --text: #222222;
+      --sub: #6e6d68;
+      --border: #e6e2d8;
+      --primary: #2c5e4f;
+      --primary-light: #eaf2ef;
+      --accent: #d97742;
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px 16px calc(92px + var(--safe-bottom));
+      position: relative;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Header */
+    .hero-card {
+      background: linear-gradient(135deg, #2c5e4f 0%, #3d7a67 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(44, 94, 79, 0.16);
+    }
+
+    .hero-card h1 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-card .en-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      opacity: 0.92;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-card p {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      opacity: 0.94;
+      line-height: 1.5;
+    }
+
+    .hero-card .en-desc {
+      margin: 0;
+      font-size: 12px;
+      opacity: 0.82;
+      line-height: 1.45;
+    }
+
+    /* Section Card */
+    .dim-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .dim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .dim-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dim-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dim-sub {
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 1px;
+      padding-left: 24px;
+    }
+
+    .dim-step {
+      font-size: 11.5px;
+      color: var(--sub);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Option Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .opt-btn {
+      min-height: 52px;
+      padding: 7px 5px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fcfbf9;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.97);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(44, 94, 79, 0.12);
+    }
+
+    .opt-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .opt-en {
+      font-size: 10.5px;
+      color: var(--sub);
+      line-height: 1.15;
+      font-weight: 400;
+    }
+
+    .opt-btn.selected .opt-en {
+      color: var(--primary);
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    .color-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.14);
+    }
+
+    .custom-input-wrap {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .text-input, .textarea-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      background: #fcfbf9;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .text-input:focus, .textarea-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .textarea-input {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + var(--safe-bottom));
+      z-index: 100;
+    }
+
+    .bottom-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-info {
+      font-size: 12.5px;
+      color: var(--sub);
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .progress-info strong {
+      color: var(--primary);
+      font-size: 14.5px;
+    }
+
+    .submit-btn {
+      flex: 1;
+      height: 48px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(44, 94, 79, 0.25);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Result View */
+    .hidden {
+      display: none !important;
+    }
+
+    .result-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .poster-tip {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 600;
+      background: #fdf3ed;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    #posterImg {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      display: block;
+      margin: 0 auto 14px;
+    }
+
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      height: 48px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary-full {
+      width: 100%;
+      height: 46px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Admin Dashboard */
+    .stat-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-pill {
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .stat-pill .label {
+      font-size: 11.5px;
+      color: var(--sub);
+    }
+
+    .stat-pill .val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .entry-item {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .entry-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .entry-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+
+    .entry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tag-chip {
+      font-size: 11.5px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .entry-note {
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(28, 28, 28, 0.88);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      text-align: center;
+      max-width: 85%;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <div class="top-bar">
+      <span class="brand-tag">🐑 小羊五维印象 | 5D Vibes</span>
+      <button class="nav-btn" id="toggleAdminBtn" onclick="toggleView()">📊 收集箱 Inbox (<span id="countBadge">0</span>)</button>
+    </div>
+
+    <!-- VIEW 1: FORM -->
+    <div id="formView">
+      <div class="hero-card">
+        <h1>在你眼里，小羊是什么样的？</h1>
+        <div class="en-title">What is Xiaoyang like in your eyes?</div>
+        <p>凭第一直觉，选出最像小羊的颜色、动物、食物、季节和地形吧！</p>
+        <p class="en-desc">Go with your gut instinct—pick the color, animal, food, season, and terrain that best match Xiaoyang's vibe!</p>
+      </div>
+
+      <div id="dimensionsContainer"></div>
+
+      <!-- Optional Nickname & Comment -->
+      <div class="dim-card">
+        <div class="dim-header">
+          <div class="dim-title-wrap">
+            <div class="dim-title">✍️ 署名与补充</div>
+            <div class="dim-sub">Your Name & Notes (Optional)</div>
+          </div>
+          <span class="dim-step">选填 Optional</span>
+        </div>
+        <input type="text" id="senderName" class="text-input" placeholder="你的名字 / Your name (留空显示“神秘好友 / Secret Friend”)" style="margin-bottom: 10px;" />
+        <textarea id="senderNote" class="textarea-input" placeholder="为什么这样形容小羊？或补充其他关键词 / Why these choices? Any extra words for Xiaoyang?"></textarea>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-inner">
+          <div class="progress-info">已选 Selected<br><strong><span id="selectedCount">0</span> / 5</strong></div>
+          <button class="submit-btn" onclick="submitForm()">生成印象签 · Generate Card ✨</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: RESULT POSTER -->
+    <div id="resultView" class="hidden">
+      <div class="result-card">
+        <div class="poster-tip">👇 长按下方图片保存，发给小羊！<br>Long-press image to save & send to Xiaoyang!</div>
+        <img id="posterImg" alt="小羊专属五维印象签 Xiaoyang 5D Card" />
+        <canvas id="posterCanvas" class="hidden"></canvas>
+
+        <div class="action-group">
+          <button class="btn-primary-full" onclick="copyResultText()">📋 复制文字结果 · Copy Text Result</button>
+          <button class="btn-secondary-full" onclick="resetToForm()">🔄 再填一次 · Fill Out Again</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: ADMIN DASHBOARD -->
+    <div id="adminView" class="hidden">
+      <div class="hero-card" style="background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);">
+        <h1>📊 小羊的印象收集箱</h1>
+        <div class="en-title">Xiaoyang's Impression Inbox</div>
+        <p>汇总大家眼中小羊的五维画像与留言记录。</p>
+        <p class="en-desc">Summary of everyone's 5D vibe picks and notes for Xiaoyang.</p>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-header">
+          <div class="dim-title-wrap">
+            <div class="dim-title">🏆 最高票印象画像</div>
+            <div class="dim-sub">Top Voted Vibe Profile</div>
+          </div>
+          <span class="dim-step" id="totalSubmissionsText">共 0 份</span>
+        </div>
+        <div class="stat-summary" id="topSummaryGrid"></div>
+        <div class="action-group" style="margin-top: 10px;">
+          <button class="btn-primary-full" onclick="copySummaryReport()">📋 复制汇总报告 · Copy Summary</button>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-secondary-full" onclick="loadDemoData()">🧪 预览数据 Demo</button>
+            <button class="btn-secondary-full" onclick="clearAllData()" style="color: #c53030;">🗑️ 清空 Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-header">
+          <div class="dim-title-wrap">
+            <div class="dim-title">📈 各维度分布</div>
+            <div class="dim-sub">Breakdown by Dimension</div>
+          </div>
+        </div>
+        <div id="distributionContainer"></div>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-header">
+          <div class="dim-title-wrap">
+            <div class="dim-title">💌 好友卡片明细</div>
+            <div class="dim-sub">Individual Submissions</div>
+          </div>
+        </div>
+        <div id="entriesContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制 / Copied</div>
+
+  <script>
+    const DIMENSIONS = [
+      {
+        key: "color",
+        title: "🎨 如果小羊是一种颜色",
+        enTitle: "If Xiaoyang were a Color",
+        step: "1 / 5",
+        type: "color",
+        options: [
+          { zh: "正红", en: "Crimson Red", hex: "#e53e3e" },
+          { zh: "橘黄", en: "Tangerine", hex: "#ed8936" },
+          { zh: "明黄", en: "Bright Yellow", hex: "#ecc94b" },
+          { zh: "暖棕", en: "Warm Brown", hex: "#9c6644" },
+          { zh: "焦糖色", en: "Caramel", hex: "#c67d3b" },
+          { zh: "天蓝", en: "Sky Blue", hex: "#4299e1" },
+          { zh: "深海蓝", en: "Deep Ocean", hex: "#2b6cb0" },
+          { zh: "薄荷绿", en: "Mint Green", hex: "#68d391" },
+          { zh: "森林绿", en: "Forest Green", hex: "#2f855a" },
+          { zh: "薰衣草紫", en: "Lavender", hex: "#9f7aea" },
+          { zh: "纯白", en: "Pure White", hex: "#ffffff" },
+          { zh: "浅灰", en: "Light Grey", hex: "#cbd5e0" },
+          { zh: "纯黑", en: "Jet Black", hex: "#1a202c" }
+        ]
+      },
+      {
+        key: "animal",
+        title: "🐾 如果小羊是一种动物",
+        enTitle: "If Xiaoyang were an Animal",
+        step: "2 / 5",
+        type: "emoji",
+        options: [
+          { zh: "猫", en: "Cat", icon: "🐱" },
+          { zh: "狗", en: "Dog", icon: "🐶" },
+          { zh: "狼", en: "Wolf", icon: "🐺" },
+          { zh: "狐狸", en: "Fox", icon: "🦊" },
+          { zh: "老虎", en: "Tiger", icon: "🐯" },
+          { zh: "熊", en: "Bear", icon: "🐻" },
+          { zh: "鹿", en: "Deer", icon: "🦌" },
+          { zh: "兔子", en: "Rabbit", icon: "🐰" },
+          { zh: "树懒", en: "Sloth", icon: "🦥" },
+          { zh: "水獭", en: "Otter", icon: "🦦" },
+          { zh: "老鹰", en: "Eagle", icon: "🦅" },
+          { zh: "猫头鹰", en: "Owl", icon: "🦉" },
+          { zh: "海豚", en: "Dolphin", icon: "🐬" },
+          { zh: "鲸鱼", en: "Whale", icon: "🐋" },
+          { zh: "变色龙", en: "Chameleon", icon: "🦎" }
+        ]
+      },
+      {
+        key: "food",
+        title: "🍽️ 如果小羊是一种食物/饮品",
+        enTitle: "If Xiaoyang were Food or Drink",
+        step: "3 / 5",
+        type: "emoji",
+        options: [
+          { zh: "白米饭", en: "Steamed Rice", icon: "🍚" },
+          { zh: "刚出炉面包", en: "Fresh Bread", icon: "🥖" },
+          { zh: "烤红薯", en: "Roasted Sweet Potato", icon: "🍠" },
+          { zh: "炸鸡", en: "Fried Chicken", icon: "🍗" },
+          { zh: "牛排", en: "Steak", icon: "🥩" },
+          { zh: "柠檬", en: "Lemon", icon: "🍋" },
+          { zh: "西瓜", en: "Watermelon", icon: "🍉" },
+          { zh: "辣椒", en: "Chili Pepper", icon: "🌶️" },
+          { zh: "黑巧克力", en: "Dark Chocolate", icon: "🍫" },
+          { zh: "冰淇淋", en: "Ice Cream", icon: "🍨" },
+          { zh: "冰美式", en: "Iced Americano", icon: "🧊" },
+          { zh: "热茶", en: "Hot Tea", icon: "🍵" },
+          { zh: "气泡水", en: "Sparkling Water", icon: "🥤" },
+          { zh: "烈酒", en: "Strong Liquor", icon: "🥃" }
+        ]
+      },
+      {
+        key: "season",
+        title: "🌤️ 如果小羊是一个季节",
+        enTitle: "If Xiaoyang were a Season",
+        step: "4 / 5",
+        type: "emoji",
+        options: [
+          { zh: "初春", en: "Early Spring", icon: "🌱" },
+          { zh: "暮春", en: "Late Spring", icon: "🌸" },
+          { zh: "初夏", en: "Early Summer", icon: "🌿" },
+          { zh: "盛夏", en: "Midsummer", icon: "☀️" },
+          { zh: "初秋", en: "Early Autumn", icon: "🍂" },
+          { zh: "深秋", en: "Late Autumn", icon: "🍁" },
+          { zh: "初冬", en: "Early Winter", icon: "🧣" },
+          { zh: "寒冬", en: "Deep Winter", icon: "❄️" }
+        ]
+      },
+      {
+        key: "terrain",
+        title: "🏔️ 如果小羊是一种地形",
+        enTitle: "If Xiaoyang were a Terrain",
+        step: "5 / 5",
+        type: "emoji",
+        options: [
+          { zh: "大海", en: "Ocean", icon: "🌊" },
+          { zh: "海滩", en: "Beach", icon: "🏖️" },
+          { zh: "岛屿", en: "Island", icon: "🏝️" },
+          { zh: "湖泊", en: "Lake", icon: "🏞️" },
+          { zh: "河流", en: "River", icon: "💧" },
+          { zh: "高山", en: "Mountain", icon: "⛰️" },
+          { zh: "森林", en: "Forest", icon: "🌲" },
+          { zh: "草原", en: "Grassland", icon: "🌾" },
+          { zh: "沙漠", en: "Desert", icon: "🏜️" },
+          { zh: "冰川", en: "Glacier", icon: "🧊" },
+          { zh: "火山", en: "Volcano", icon: "🌋" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "xiaoyang_five_dim_bilingual_v1";
+    const selections = { color: "", animal: "", food: "", season: "", terrain: "" };
+    let latestSubmission = null;
+    let isAdmin = false;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecords(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateBadge();
+    }
+
+    function updateBadge() {
+      document.getElementById("countBadge").textContent = getRecords().length;
+    }
+
+    function formatBilingualVal(zh, en) {
+      return en ? `${zh} (${en})` : zh;
+    }
+
+    function renderForm() {
+      const container = document.getElementById("dimensionsContainer");
+      container.innerHTML = "";
+
+      DIMENSIONS.forEach(dim => {
+        const card = document.createElement("div");
+        card.className = "dim-card";
+
+        let gridHtml = `<div class="options-grid">`;
+        dim.options.forEach(opt => {
+          const fullVal = formatBilingualVal(opt.zh, opt.en);
+          const prefix = dim.type === "color"
+            ? `<span class="color-dot" style="background:${opt.hex}"></span>`
+            : `<span>${opt.icon}</span>`;
+          gridHtml += `
+            <button type="button" class="opt-btn" data-dim="${dim.key}" data-val="${fullVal}" onclick="selectOption('${dim.key}', '${fullVal.replace(/'/g, "\'")}', this)">
+              <div class="opt-main">${prefix}<span>${opt.zh}</span></div>
+              <div class="opt-en">${opt.en}</div>
+            </button>`;
+        });
+        gridHtml += `</div>`;
+
+        card.innerHTML = `
+          <div class="dim-header">
+            <div class="dim-title-wrap">
+              <div class="dim-title">${dim.title}</div>
+              <div class="dim-sub">${dim.enTitle}</div>
+            </div>
+            <span class="dim-step">${dim.step}</span>
+          </div>
+          ${gridHtml}
+          <div class="custom-input-wrap">
+            <input type="text" class="text-input" id="custom_${dim.key}" placeholder="自定义输入 / Or type your own word..." oninput="handleCustomInput('${dim.key}', this.value)" />
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectOption(dimKey, val, btnEl) {
+      selections[dimKey] = val;
+      document.getElementById(`custom_${dimKey}`).value = "";
+      document.querySelectorAll(`.opt-btn[data-dim="${dimKey}"]`).forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+      updateProgress();
+    }
+
+    function handleCustomInput(dimKey, val) {
+      const trimmed = val.trim();
+      document.querySelectorAll(`.opt-btn[data-dim="${dimKey}"]`).forEach(b => b.classList.remove("selected"));
+      selections[dimKey] = trimmed;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = Object.values(selections).filter(v => v && v.trim() !== "").length;
+      document.getElementById("selectedCount").textContent = count;
+    }
+
+    function submitForm() {
+      const missing = DIMENSIONS.find(d => !selections[d.key] || !selections[d.key].trim());
+      if (missing) {
+        showToast(`请先选择「${missing.title.replace(/^[^\s]+\s/, "")}」
+Please select: ${missing.enTitle}`);
+        return;
+      }
+
+      const name = document.getElementById("senderName").value.trim() || "神秘好友 Secret Friend";
+      const note = document.getElementById("senderNote").value.trim();
+      const record = {
+        id: Date.now(),
+        name,
+        note,
+        color: selections.color,
+        animal: selections.animal,
+        food: selections.food,
+        season: selections.season,
+        terrain: selections.terrain,
+        time: new Date().toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+      };
+
+      const list = getRecords();
+      list.unshift(record);
+      saveRecords(list);
+      latestSubmission = record;
+
+      generatePoster(record);
+      document.getElementById("formView").classList.add("hidden");
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("resultView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getColorHex(colorVal) {
+      const colorDim = DIMENSIONS.find(d => d.key === "color");
+      const found = colorDim.options.find(o => colorVal.startsWith(o.zh));
+      return found ? found.hex : "#2c5e4f";
+    }
+
+    function generatePoster(rec) {
+      const canvas = document.getElementById("posterCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = 750;
+      const H = rec.note ? 1080 : 940;
+      canvas.width = W;
+      canvas.height = H;
+
+      const themeHex = getColorHex(rec.color);
+      const isLightColor = ["#ffffff", "#ecc94b", "#cbd5e0", "#68d391"].includes(themeHex.toLowerCase());
+      const accentColor = isLightColor ? "#2c5e4f" : themeHex;
+
+      // Background
+      ctx.fillStyle = "#f7f5f0";
+      ctx.fillRect(0, 0, W, H);
+
+      // Card container
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, 36, 36, W - 72, H - 72, 28, true, false);
+
+      // Top color banner
+      ctx.fillStyle = accentColor;
+      roundRectTop(ctx, 36, 36, W - 72, 195, 28);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("🐑 小羊五维印象签 · XIAOYANG'S 5D VIBE CARD", 70, 96);
+
+      ctx.font = "bold 32px sans-serif";
+      const headerTitle = `来自「${rec.name}」眼中的小羊`;
+      ctx.fillText(headerTitle.length > 22 ? headerTitle.slice(0, 22) + "…" : headerTitle, 70, 152);
+
+      ctx.font = "20px sans-serif";
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.fillText(`Xiaoyang through the eyes of ${rec.name}`, 70, 190);
+
+      // 5 rows
+      const items = [
+        { label: "颜色 Color", val: rec.color },
+        { label: "动物 Animal", val: rec.animal },
+        { label: "食物 Food", val: rec.food },
+        { label: "季节 Season", val: rec.season },
+        { label: "地形 Terrain", val: rec.terrain }
+      ];
+
+      let startY = 285;
+      items.forEach((item, idx) => {
+        const y = startY + idx * 108;
+        ctx.fillStyle = "#f8f7f3";
+        roundRect(ctx, 68, y - 44, W - 136, 86, 16, true, false);
+
+        ctx.fillStyle = "#718096";
+        ctx.font = "600 22px sans-serif";
+        ctx.fillText(item.label, 94, y + 6);
+
+        ctx.fillStyle = "#1a202c";
+        ctx.font = "bold 25px sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(item.val, W - 94, y + 8);
+        ctx.textAlign = "left";
+      });
+
+      // Note box
+      if (rec.note) {
+        const noteY = startY + 5 * 108 - 22;
+        ctx.fillStyle = "#fdf8f3";
+        roundRect(ctx, 68, noteY, W - 136, 130, 16, true, false);
+        ctx.fillStyle = "#8c6d53";
+        ctx.font = "bold 21px sans-serif";
+        ctx.fillText("💬 补充印象 / Extra Notes:", 94, noteY + 38);
+
+        ctx.fillStyle = "#2d3748";
+        ctx.font = "23px sans-serif";
+        wrapText(ctx, rec.note, 94, noteY + 76, W - 188, 32, 2);
+      }
+
+      // Footer
+      ctx.fillStyle = "#a0aec0";
+      ctx.font = "20px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`${rec.time}  ·  长按保存发送给小羊 / Save & Send to Xiaoyang`, W / 2, H - 62);
+      ctx.textAlign = "left";
+
+      document.getElementById("posterImg").src = canvas.toDataURL("image/png");
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function roundRectTop(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x, y + h);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      let line = "";
+      let lines = 0;
+      for (let i = 0; i < text.length; i++) {
+        const testLine = line + text[i];
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line, x, y);
+          line = text[i];
+          y += lineHeight;
+          lines++;
+          if (lines >= maxLines - 1) break;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, y);
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("✅ 已复制到剪贴板 / Copied!")).catch(() => legacyCopy(text));
+      } else {
+        legacyCopy(text);
+      }
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("✅ 已复制到剪贴板 / Copied!");
+    }
+
+    function copyResultText() {
+      if (!latestSubmission) return;
+      const r = latestSubmission;
+      let txt = `🐑【${r.name}眼中的小羊 | Xiaoyang in Your Eyes】
+`;
+      txt += `🎨 颜色 Color：${r.color}
+`;
+      txt += `🐾 动物 Animal：${r.animal}
+`;
+      txt += `🍽️ 食物 Food：${r.food}
+`;
+      txt += `🌤️ 季节 Season：${r.season}
+`;
+      txt += `🏔️ 地形 Terrain：${r.terrain}`;
+      if (r.note) txt += `
+💬 补充 Note：${r.note}`;
+      copyTextFallback(txt);
+    }
+
+    function resetToForm() {
+      Object.keys(selections).forEach(k => selections[k] = "");
+      document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+      DIMENSIONS.forEach(d => document.getElementById(`custom_${d.key}`).value = "");
+      document.getElementById("senderNote").value = "";
+      updateProgress();
+
+      document.getElementById("resultView").classList.add("hidden");
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("formView").classList.remove("hidden");
+      isAdmin = false;
+      document.getElementById("toggleAdminBtn").innerHTML = `📊 收集箱 Inbox (<span id="countBadge">${getRecords().length}</span>)`;
+    }
+
+    function toggleView() {
+      isAdmin = !isAdmin;
+      if (isAdmin) {
+        renderAdmin();
+        document.getElementById("formView").classList.add("hidden");
+        document.getElementById("resultView").classList.add("hidden");
+        document.getElementById("adminView").classList.remove("hidden");
+        document.getElementById("toggleAdminBtn").textContent = "✏️ 返回填写 Back";
+      } else {
+        resetToForm();
+      }
+    }
+
+    function renderAdmin() {
+      const list = getRecords();
+      document.getElementById("totalSubmissionsText").textContent = `共 ${list.length} 份 / Total`;
+
+      const dimMeta = [
+        { key: "color", label: "🎨 颜色 Color" },
+        { key: "animal", label: "🐾 动物 Animal" },
+        { key: "food", label: "🍽️ 食物 Food" },
+        { key: "season", label: "🌤️ 季节 Season" },
+        { key: "terrain", label: "🏔️ 地形 Terrain" }
+      ];
+
+      const topGrid = document.getElementById("topSummaryGrid");
+      const distContainer = document.getElementById("distributionContainer");
+      topGrid.innerHTML = "";
+      distContainer.innerHTML = "";
+
+      dimMeta.forEach(dm => {
+        const counts = {};
+        list.forEach(item => {
+          const val = item[dm.key];
+          if (val) counts[val] = (counts[val] || 0) + 1;
+        });
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const topVal = sorted.length ? `${sorted[0][0]} (${sorted[0][1]})` : "暂无 None";
+
+        topGrid.innerHTML += `
+          <div class="stat-pill">
+            <div class="label">${dm.label}</div>
+            <div class="val">${topVal}</div>
+          </div>
+        `;
+
+        if (sorted.length) {
+          let sectionHtml = `<div style="margin-bottom:14px;"><div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">${dm.label}</div>`;
+          sorted.slice(0, 4).forEach(([k, c]) => {
+            const pct = Math.round((c / list.length) * 100);
+            sectionHtml += `
+              <div class="bar-row">
+                <div class="bar-label"><span>${k}</span><span>${c} (${pct}%)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          });
+          sectionHtml += `</div>`;
+          distContainer.innerHTML += sectionHtml;
+        }
+      });
+
+      if (!list.length) {
+        distContainer.innerHTML = `<p style="color:#6e6d68;font-size:13px;">还没有收到数据，快把链接发给朋友吧！<br>No submissions yet—share the link with friends!</p>`;
+      }
+
+      const entriesEl = document.getElementById("entriesContainer");
+      if (!list.length) {
+        entriesEl.innerHTML = `<p style="color:#6e6d68;font-size:13px;">暂无提交记录 / No records yet.</p>`;
+      } else {
+        entriesEl.innerHTML = list.map(r => `
+          <div class="entry-item">
+            <div class="entry-meta">
+              <strong>👤 ${r.name}</strong>
+              <span>${r.time}</span>
+            </div>
+            <div class="entry-tags">
+              <span class="tag-chip">🎨 ${r.color}</span>
+              <span class="tag-chip">🐾 ${r.animal}</span>
+              <span class="tag-chip">🍽️ ${r.food}</span>
+              <span class="tag-chip">🌤️ ${r.season}</span>
+              <span class="tag-chip">🏔️ ${r.terrain}</span>
+            </div>
+            ${r.note ? `<div class="entry-note">“${r.note}”</div>` : ""}
+          </div>
+        `).join("");
+      }
+    }
+
+    function copySummaryReport() {
+      const list = getRecords();
+      if (!list.length) {
+        showToast("暂无数据 / No data");
+        return;
+      }
+      let report = `🐑【朋友眼中的小羊 | Xiaoyang Summary (${list.length})】
+
+`;
+      list.forEach((r, i) => {
+        report += `${i + 1}. ${r.name}: ${r.color} / ${r.animal} / ${r.food} / ${r.season} / ${r.terrain}`;
+        if (r.note) report += ` (${r.note})`;
+        report += `
+`;
+      });
+      copyTextFallback(report);
+    }
+
+    function loadDemoData() {
+      const demos = [
+        { id: 1, name: "Jack 阿杰", color: "深海蓝 (Deep Ocean)", animal: "海豚 (Dolphin)", food: "气泡水 (Sparkling Water)", season: "盛夏 (Midsummer)", terrain: "大海 (Ocean)", note: "Energetic, loves freedom and challenges! 很有活力，喜欢自由和挑战！", time: "11-30 14:20" },
+        { id: 2, name: "Lynn 琳琳", color: "暖棕 (Warm Brown)", animal: "熊 (Bear)", food: "烤红薯 (Roasted Sweet Potato)", season: "深秋 (Late Autumn)", terrain: "森林 (Forest)", note: "Grounded on the outside, super warm inside. 外表踏实，内核特别温暖。", time: "11-30 15:05" },
+        { id: 3, name: "Chen 老陈", color: "森林绿 (Forest Green)", animal: "狼 (Wolf)", food: "冰美式 (Iced Americano)", season: "初秋 (Early Autumn)", terrain: "高山 (Mountain)", note: "Goal-oriented and decisive. 目标感很强，行动力十足。", time: "11-30 16:12" }
+      ];
+      saveRecords(demos);
+      renderAdmin();
+      showToast("已加载预览数据 / Demo loaded");
+    }
+
+    function clearAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      updateBadge();
+      renderAdmin();
+      showToast("已清空数据 / Cleared");
+    }
+
+    // Init
+    renderForm();
+    updateBadge();
+    if (window.location.hash === "#admin") {
+      toggleView();
+    }
+  </script>
+</body>
+</html>
